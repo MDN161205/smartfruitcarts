@@ -1,0 +1,274 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartCart — Buyer Cart Detail &amp; 1-Tap Bargain</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a975aa164da8b1df===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#006E2D',
+        'on-primary': '#FFFFFF',
+        'fresh-leaf-green': '#16A34A',
+        'fresh-leaf-green-dark': '#006E2D',
+        'fresh-leaf-green-tint': '#F0FDF4',
+        'fresh-leaf-green-container': '#DCFCE7',
+        'on-fresh-leaf-green-container': '#002109',
+        'mango-amber': '#F59E0B',
+        'mango-amber-container': '#FEF3C7',
+        'on-mango-amber-container': '#472A00',
+        'flash-deal-coral': '#EA580C',
+        'flash-deal-coral-container': '#FFEDD5',
+        'on-flash-deal-coral-container': '#431407',
+        'crisp-red': '#DC2626',
+        'crisp-red-container': '#FEE2E2',
+        'on-crisp-red-container': '#450A0A',
+        'surface-ground': '#F8FAFC',
+        'surface': '#FFFFFF',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F1F5F9',
+        'surface-variant': '#F1F5F9',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#475569',
+        'on-surface-variant': '#475569',
+        'outline': '#CBD5E1',
+        'outline-subtle': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'price': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'price-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'sheet-enter': '220ms',
+        'sheet-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'sheet-enter': '0ms',
+        'sheet-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-ground text-on-surface font-body antialiased">
+  <main class="min-h-screen max-w-md mx-auto bg-surface-ground flex flex-col justify-between">
+
+    <!-- Contextual Header & Flash Clearance Banner -->
+    <div>
+      <header class="bg-surface-card border-b border-outline-subtle px-gutter-lg py-gutter-md flex items-center gap-gutter-md">
+        <button type="button" aria-label="Back to live map" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="w-12 h-12 rounded-full bg-surface-ground border border-outline-subtle text-on-surface flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+        </button>
+        <div class="flex-1 min-w-0">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface truncate">Raju Fresh Fruits - Bus Stand</h1>
+          <div class="flex items-center gap-gutter-sm mt-0.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">0.4 km • 5 min walk</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-fresh-leaf-green" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Open Now</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Flash Clearance Active Banner -->
+      <div class="bg-flash-deal-coral-container border-b border-flash-deal-coral px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-flash-deal-coral" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-flash-deal-coral-container">Flash Clearance Active</span>
+        </div>
+        <span data-design-text-token="label-md" class="px-gutter-md py-gutter-xs rounded-full bg-surface-card border border-flash-deal-coral text-on-flash-deal-coral-container font-label text-label-md tabular-nums">28:40 left</span>
+      </div>
+
+      <!-- Fruit Stock List -->
+      <section aria-label="Available fruits on cart" class="px-gutter-lg py-gutter-lg flex flex-col gap-gutter-md">
+        <!-- Fruit 1: Banana (Selected) -->
+        <button type="button" data-fruit="Yelakki Banana" data-price="40" data-offer1="35" data-offer2="32" data-max="8" class="fruit-row w-full text-left bg-surface-card border-2 border-primary rounded-lg p-gutter-md shadow-sm flex items-center gap-gutter-md transition-colors duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCw1vuo9QXTFuGfrD_St0iOiygrHBX3hbmf8uwIvr3GcibKFbQutA32zYtt-LS4r_4AvHraO4HpncmxdsNpUsdoqJmufDZmAsPOU-hbofzWjGvBXjBQInQFyqBniZcn-qK8nsVhQwiUVx1qxdMt5OALaj-JplCOBT7VS_D5qd8pXY4cwBMJxKYDR7HfjbGHDz8VbMQq5LhQ71Ff6MobFKh1GDPcSJDQFURU0PtTMKChWdpUrL-u" alt="Fresh Yelakki Bananas" class="w-16 h-16 rounded-md object-cover bg-surface-ground shrink-0" data-stitch-original-src="3f1cf8b652761007===../../images/fruit_banana.jpg">
+          <div class="flex-1 min-w-0">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Yelakki Banana</h2>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums mt-0.5">8 kg remaining</p>
+          </div>
+          <div class="text-right shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted line-through tabular-nums block">₹50/kg</span>
+            <span data-design-text-token="price-lg" class="font-price text-price-lg text-primary tabular-nums">₹40/kg</span>
+          </div>
+        </button>
+
+        <!-- Fruit 2: Mango -->
+        <button type="button" data-fruit="Banganapalli Mango" data-price="60" data-offer1="52" data-offer2="48" data-max="5" class="fruit-row w-full text-left bg-surface-card border border-outline-subtle rounded-lg p-gutter-md shadow-sm flex items-center gap-gutter-md hover:border-primary transition-colors duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1Fw1pceRcJ5Qt1o7m1g4Z87boNx9CzcuuFa3__GOVAPxnphetwidjnPEAmty89KcaJ81IfY5EQ-tOl5n16Ri_4YKWnQeI4Oc5uMRRKH-tA6VkEed9XwaqSQF6wPQQAsrHjQ8DzpYwUzFaIFMZyqKaaoasMIO4gect5A51w0sjQ7GEnj-j1BRiRJtHNgXcthRD_ida_jIe3WumYs4u-fo1CUHfRVzMBzkA6nghqqjBRZ_MJc4" alt="Ripe Banganapalli Mangoes" class="w-16 h-16 rounded-md object-cover bg-surface-ground shrink-0" data-stitch-original-src="452ec17ff33fa24f===../../images/fruit_mango.jpg">
+          <div class="flex-1 min-w-0">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Banganapalli Mango</h2>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums mt-0.5">5 kg remaining</p>
+          </div>
+          <div class="text-right shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted line-through tabular-nums block">₹75/kg</span>
+            <span data-design-text-token="price-lg" class="font-price text-price-lg text-on-surface tabular-nums">₹60/kg</span>
+          </div>
+        </button>
+
+        <!-- Fruit 3: Apple -->
+        <button type="button" data-fruit="Shimla Apple" data-price="120" data-offer1="105" data-offer2="95" data-max="4" class="fruit-row w-full text-left bg-surface-card border border-outline-subtle rounded-lg p-gutter-md shadow-sm flex items-center gap-gutter-md hover:border-primary transition-colors duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDVfrZgTLz7EXn8ubtVO6bPgAxepu0PGZlYVbqc_HQNk7s_6bdLE6uEGiOaKshLaVApDLkHAQOWSMPlntHoMz2JsxykbuxxidzxEnuLfmW5OtH6V6rI0Ian3T_Dlbz1JMyssqdUV-ItKOZ9qgoC_ujSfVoTfMzCLaZ1-u5GnCuljJq5FzV-xzf-lwy236CLaRtZOqvJlZenUx2YY7eIRLKdu2quvmZlK_zkExGNw34czJdjw7I" alt="Crisp Shimla Apples" class="w-16 h-16 rounded-md object-cover bg-surface-ground shrink-0" data-stitch-original-src="f60914f6b1c7bfc1===../../images/fruit_apple.jpg">
+          <div class="flex-1 min-w-0">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Shimla Apple</h2>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums mt-0.5">4 kg remaining</p>
+          </div>
+          <div class="text-right shrink-0">
+            <span data-design-text-token="price-lg" class="font-price text-price-lg text-on-surface tabular-nums">₹120/kg</span>
+          </div>
+        </button>
+
+        <!-- Fruit 4: Pomegranate -->
+        <button type="button" data-fruit="Ruby Pomegranate" data-price="110" data-offer1="96" data-offer2="88" data-max="3" class="fruit-row w-full text-left bg-surface-card border border-outline-subtle rounded-lg p-gutter-md shadow-sm flex items-center gap-gutter-md hover:border-primary transition-colors duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBjxWeyITV-I88W2thcRz1sZjRpIy3JE9tXaI1ENRgM_Zp9lH-hN82__3N1k3vDQmzZh3FOkocsbxG9UIJGJNtAykidJOkOrexoe57E8gZcgZeAZedS3eXbw2JmbacUUHYrjdS2fFqU44gh1EgWKUWLETt65Jqn9Xfx1BcxF2AMRqBOJt8wS9X4EeGXGrBK6s9ffCqX9yZBu8nkGz8-Ynw-VqxV8WzS4EV_LJZv1JhZoxMKuDxUO9cgOkLO" alt="Ruby Pomegranates" class="w-16 h-16 rounded-md object-cover bg-surface-ground shrink-0" data-stitch-original-src="0afc3d081be27d74===../../images/fruit_pomegranate.jpg">
+          <div class="flex-1 min-w-0">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Ruby Pomegranate</h2>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums mt-0.5">3 kg remaining</p>
+          </div>
+          <div class="text-right shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted line-through tabular-nums block">₹130/kg</span>
+            <span data-design-text-token="price-lg" class="font-price text-price-lg text-on-surface tabular-nums">₹110/kg</span>
+          </div>
+        </button>
+      </section>
+    </div>
+
+    <!-- Bottom 1-Tap Bargain Action Sheet (No Free-Text Chat) -->
+    <section aria-label="Reserve or make a quick offer" class="bg-surface-card rounded-t-xl border-t border-outline-subtle shadow-xl px-gutter-lg pt-gutter-md pb-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-wide">Selected Fruit</span>
+          <h3 id="sheet-fruit-name" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Yelakki Banana</h3>
+        </div>
+
+        <!-- Quantity Stepper -->
+        <div role="group" aria-label="Select weight in kg" data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard" class="inline-flex items-center gap-gutter-xs bg-surface-subtle p-gutter-xs rounded-lg border border-outline-subtle">
+          <button type="button" id="qty-minus" aria-label="Decrease kg" class="w-12 h-12 rounded-md bg-surface-card border border-outline-subtle text-on-surface inline-flex items-center justify-center active:scale-95 transition-transform duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">remove</span>
+          </button>
+          <span id="qty-display" data-design-text-token="headline-md" class="w-14 text-center font-headline text-headline-md text-on-surface tabular-nums whitespace-nowrap">1 kg</span>
+          <button type="button" id="qty-plus" aria-label="Increase kg" class="w-12 h-12 rounded-md bg-fresh-leaf-green-container border border-primary text-on-fresh-leaf-green-container inline-flex items-center justify-center active:scale-95 transition-transform duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">add</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary Reserve Button -->
+      <button type="button" id="reserve-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-12 px-gutter-xl py-gutter-md rounded-lg bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm shadow-sm hover:bg-fresh-leaf-green active:scale-95 transition-transform duration-state-change tabular-nums">
+        <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+        <span id="reserve-btn-text" data-design-text-token="label-lg">Reserve at ₹40/kg</span>
+      </button>
+
+      <!-- Structured 1-Tap Quick Offer Presets -->
+      <div class="flex flex-col gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted text-center">Make a Quick Offer (1-Tap, No Chat)</span>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" id="offer-1-btn" class="min-h-12 px-gutter-sm py-gutter-sm rounded-full bg-mango-amber-container text-on-mango-amber-container border border-mango-amber font-label text-label-md inline-flex items-center justify-center tabular-nums active:scale-95 transition-transform duration-state-change">
+            <span id="offer-1-text" data-design-text-token="label-md">Offer ₹35/kg (-12%)</span>
+          </button>
+          <button type="button" id="offer-2-btn" class="min-h-12 px-gutter-sm py-gutter-sm rounded-full bg-flash-deal-coral-container text-on-flash-deal-coral-container border border-flash-deal-coral font-label text-label-md inline-flex items-center justify-center tabular-nums active:scale-95 transition-transform duration-state-change">
+            <span id="offer-2-text" data-design-text-token="label-md">Offer ₹32/kg (-20%)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      var selectedPrice = 40;
+      var qty = 1;
+      var maxQty = 8;
+
+      var qtyDisplay = document.getElementById('qty-display');
+      var reserveText = document.getElementById('reserve-btn-text');
+      var sheetName = document.getElementById('sheet-fruit-name');
+      var offer1Text = document.getElementById('offer-1-text');
+      var offer2Text = document.getElementById('offer-2-text');
+
+      function updateSheet() {
+        qtyDisplay.textContent = qty + ' kg';
+        reserveText.textContent = 'Reserve ' + qty + ' kg at ₹' + selectedPrice + '/kg';
+      }
+
+      document.getElementById('qty-minus').addEventListener('click', function () {
+        if (qty > 1) { qty--; updateSheet(); }
+      });
+      document.getElementById('qty-plus').addEventListener('click', function () {
+        if (qty < maxQty) { qty++; updateSheet(); }
+      });
+
+      var rows = document.querySelectorAll('.fruit-row');
+      rows.forEach(function (row) {
+        row.addEventListener('click', function () {
+          rows.forEach(function (r) {
+            r.classList.remove('border-2', 'border-primary');
+            r.classList.add('border', 'border-outline-subtle');
+          });
+          row.classList.remove('border', 'border-outline-subtle');
+          row.classList.add('border-2', 'border-primary');
+
+          sheetName.textContent = row.dataset.fruit;
+          selectedPrice = parseInt(row.dataset.price, 10);
+          maxQty = parseInt(row.dataset.max, 10);
+          qty = 1;
+          offer1Text.textContent = 'Offer ₹' + row.dataset.offer1 + '/kg (-12%)';
+          offer2Text.textContent = 'Offer ₹' + row.dataset.offer2 + '/kg (-20%)';
+          updateSheet();
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

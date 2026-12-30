@@ -1,0 +1,231 @@
+import {FruitKey, Pushcart} from '../types';
+
+export const ROLE_IMAGES = {
+  buyer: '/src/assets/images/role_buyer_illustration_1798624342310.jpg',
+  vendor: '/src/assets/images/role_vendor_illustration_1798624341516.jpg',
+};
+
+export const FRUIT_IMAGES: Partial<Record<FruitKey, string>> = {
+  banana: '/src/assets/images/fruit_banana_1798624340758.jpg',
+  mango: '/src/assets/images/fruit_mango_1798624342151.jpg',
+  apple: '/src/assets/images/fruit_apple_1798624342015.jpg',
+  pomegranate: '/src/assets/images/fruit_pomegranate_1798624342459.jpg',
+};
+
+export const INITIAL_CARTS: Pushcart[] = [
+  {
+    id: 'cart-raju',
+    name: 'Raju Fresh Fruits - Bus Stand',
+    locationLabel: 'Bus Stand Road',
+    distanceKm: 0.4,
+    walkMin: 5,
+    isOpen: true,
+    isFlashDeal: true,
+    flashSecondsLeft: 28 * 60 + 40,
+    featuredFruitKey: 'banana',
+    mapX: 182,
+    mapY: 96,
+    isManagedVendor: true,
+    items: [
+      {
+        id: 'raju-banana',
+        key: 'banana',
+        name: 'Yelakki Banana',
+        shortName: 'Banana',
+        pricePerKg: 40,
+        originalPricePerKg: 50,
+        floorPricePerKg: 30,
+        maxPricePerKg: 55,
+        stockKg: 8,
+        imageUrl: FRUIT_IMAGES.banana,
+      },
+      {
+        id: 'raju-mango',
+        key: 'mango',
+        name: 'Banganapalli Mango',
+        shortName: 'Mango',
+        pricePerKg: 60,
+        originalPricePerKg: 75,
+        floorPricePerKg: 45,
+        maxPricePerKg: 85,
+        stockKg: 5,
+        imageUrl: FRUIT_IMAGES.mango,
+      },
+      {
+        id: 'raju-apple',
+        key: 'apple',
+        name: 'Shimla Apple',
+        shortName: 'Apple',
+        pricePerKg: 120,
+        floorPricePerKg: 95,
+        maxPricePerKg: 145,
+        stockKg: 4,
+        imageUrl: FRUIT_IMAGES.apple,
+      },
+      {
+        id: 'raju-orange',
+        key: 'orange',
+        name: 'Nagpur Orange',
+        shortName: 'Orange',
+        pricePerKg: 50,
+        floorPricePerKg: 38,
+        maxPricePerKg: 70,
+        stockKg: 6,
+      },
+      {
+        id: 'raju-pomegranate',
+        key: 'pomegranate',
+        name: 'Ruby Pomegranate',
+        shortName: 'Pomegranate',
+        pricePerKg: 110,
+        originalPricePerKg: 130,
+        floorPricePerKg: 85,
+        maxPricePerKg: 140,
+        stockKg: 3,
+        imageUrl: FRUIT_IMAGES.pomegranate,
+      },
+      {
+        id: 'raju-grapes',
+        key: 'grapes',
+        name: 'Thompson Grapes',
+        shortName: 'Grapes',
+        pricePerKg: 70,
+        floorPricePerKg: 55,
+        maxPricePerKg: 95,
+        stockKg: 4,
+      },
+    ],
+  },
+  {
+    id: 'cart-lakshmi',
+    name: 'Lakshmi Fruit Cart - Market Cross',
+    locationLabel: 'Market Cross',
+    distanceKm: 0.7,
+    walkMin: 8,
+    isOpen: true,
+    isFlashDeal: true,
+    flashSecondsLeft: 19 * 60 + 15,
+    featuredFruitKey: 'mango',
+    mapX: 312,
+    mapY: 162,
+    items: [
+      {
+        id: 'lakshmi-mango',
+        key: 'mango',
+        name: 'Banganapalli Mango',
+        shortName: 'Mango',
+        pricePerKg: 55,
+        originalPricePerKg: 75,
+        floorPricePerKg: 45,
+        maxPricePerKg: 80,
+        stockKg: 6,
+        imageUrl: FRUIT_IMAGES.mango,
+      },
+      {
+        id: 'lakshmi-grapes',
+        key: 'grapes',
+        name: 'Thompson Grapes',
+        shortName: 'Grapes',
+        pricePerKg: 70,
+        originalPricePerKg: 85,
+        floorPricePerKg: 55,
+        maxPricePerKg: 90,
+        stockKg: 4,
+      },
+      {
+        id: 'lakshmi-banana',
+        key: 'banana',
+        name: 'Yelakki Banana',
+        shortName: 'Banana',
+        pricePerKg: 42,
+        floorPricePerKg: 32,
+        maxPricePerKg: 55,
+        stockKg: 5,
+        imageUrl: FRUIT_IMAGES.banana,
+      },
+    ],
+  },
+  {
+    id: 'cart-suresh',
+    name: 'Suresh Citrus Cart - Gandhi Park',
+    locationLabel: 'Gandhi Park Gate',
+    distanceKm: 0.9,
+    walkMin: 11,
+    isOpen: true,
+    isFlashDeal: false,
+    flashSecondsLeft: 0,
+    featuredFruitKey: 'orange',
+    mapX: 84,
+    mapY: 236,
+    items: [
+      {
+        id: 'suresh-orange',
+        key: 'orange',
+        name: 'Nagpur Orange',
+        shortName: 'Orange',
+        pricePerKg: 50,
+        floorPricePerKg: 38,
+        maxPricePerKg: 65,
+        stockKg: 9,
+      },
+      {
+        id: 'suresh-apple',
+        key: 'apple',
+        name: 'Shimla Apple',
+        shortName: 'Apple',
+        pricePerKg: 115,
+        originalPricePerKg: 135,
+        floorPricePerKg: 95,
+        maxPricePerKg: 140,
+        stockKg: 5,
+        imageUrl: FRUIT_IMAGES.apple,
+      },
+      {
+        id: 'suresh-pomegranate',
+        key: 'pomegranate',
+        name: 'Ruby Pomegranate',
+        shortName: 'Pomegranate',
+        pricePerKg: 105,
+        floorPricePerKg: 85,
+        maxPricePerKg: 130,
+        stockKg: 4,
+        imageUrl: FRUIT_IMAGES.pomegranate,
+      },
+    ],
+  },
+];
+
+export const SAMPLE_VOICE_PHRASES = [
+  {
+    label: 'Banana 10 kg, ₹35',
+    native: 'అరటిపళ్ళు 10 kg, ₹35',
+    fruitKey: 'banana' as FruitKey,
+    stockKg: 10,
+    pricePerKg: 35,
+  },
+  {
+    label: 'Mango 8 kg, ₹52',
+    native: 'మామిడిపళ్ళు 8 kg, ₹52',
+    fruitKey: 'mango' as FruitKey,
+    stockKg: 8,
+    pricePerKg: 52,
+  },
+  {
+    label: 'Apple 6 kg, ₹105',
+    native: 'सेब 6 kg, ₹105',
+    fruitKey: 'apple' as FruitKey,
+    stockKg: 6,
+    pricePerKg: 105,
+  },
+];
+
+export function formatTimer(totalSeconds: number): string {
+  const safe = Math.max(0, Math.floor(totalSeconds));
+  const mins = Math.floor(safe / 60);
+  const secs = safe % 60;
+  return `${mins}:${secs.toString().padStart(2, '0')}`;
+}
+
+export function generateOtp(): string {
+  return String(Math.floor(1000 + Math.random() * 9000));
+}

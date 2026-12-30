@@ -1,0 +1,163 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartCart — Vendor Incoming Bargain Alert</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a975aa164da8b1df===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#006E2D',
+        'on-primary': '#FFFFFF',
+        'fresh-leaf-green': '#16A34A',
+        'fresh-leaf-green-dark': '#006E2D',
+        'fresh-leaf-green-tint': '#F0FDF4',
+        'fresh-leaf-green-container': '#DCFCE7',
+        'on-fresh-leaf-green-container': '#002109',
+        'mango-amber': '#F59E0B',
+        'mango-amber-container': '#FEF3C7',
+        'on-mango-amber-container': '#472A00',
+        'flash-deal-coral': '#EA580C',
+        'flash-deal-coral-container': '#FFEDD5',
+        'on-flash-deal-coral-container': '#431407',
+        'crisp-red': '#DC2626',
+        'crisp-red-container': '#FEE2E2',
+        'on-crisp-red-container': '#450A0A',
+        'surface-ground': '#F8FAFC',
+        'surface': '#FFFFFF',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F1F5F9',
+        'surface-variant': '#F1F5F9',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#475569',
+        'on-surface-variant': '#475569',
+        'outline': '#CBD5E1',
+        'outline-subtle': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'price': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'price-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'sheet-enter': '220ms',
+        'sheet-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'sheet-enter': '0ms',
+        'sheet-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-ground text-on-surface font-body antialiased">
+  <main class="min-h-screen max-w-md mx-auto bg-surface-card px-gutter-lg py-gutter-xl flex flex-col justify-between gap-gutter-lg">
+
+    <!-- Bold High-Contrast Header -->
+    <header class="bg-mango-amber-container border-2 border-mango-amber rounded-lg px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-on-mango-amber-container text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">notifications_active</span>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-mango-amber-container tabular-nums">New Offer • 0.6 km away</h1>
+      </div>
+    </header>
+
+    <!-- Clean Visual Offer Summary -->
+    <section aria-label="Incoming buyer offer details" class="flex-1 flex flex-col justify-center gap-gutter-lg">
+      <div class="bg-surface-ground border border-outline-subtle rounded-lg p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCw1vuo9QXTFuGfrD_St0iOiygrHBX3hbmf8uwIvr3GcibKFbQutA32zYtt-LS4r_4AvHraO4HpncmxdsNpUsdoqJmufDZmAsPOU-hbofzWjGvBXjBQInQFyqBniZcn-qK8nsVhQwiUVx1qxdMt5OALaj-JplCOBT7VS_D5qd8pXY4cwBMJxKYDR7HfjbGHDz8VbMQq5LhQ71Ff6MobFKh1GDPcSJDQFURU0PtTMKChWdpUrL-u" alt="Yelakki Banana" class="w-28 h-28 rounded-lg object-cover bg-surface-card border border-outline-subtle shadow-sm" data-stitch-original-src="3f1cf8b652761007===../../images/fruit_banana.jpg">
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface tabular-nums">5 kg Banana</span>
+          <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-muted tabular-nums">
+            Buyer offers <span class="text-primary font-extrabold">₹35/kg</span>
+          </p>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface-muted tabular-nums">(Listed: ₹40/kg)</span>
+        </div>
+
+        <div class="w-full pt-gutter-md border-t border-outline-subtle flex items-center justify-between">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted">Total Payout at Cart</span>
+          <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-primary tabular-nums">₹175</span>
+        </div>
+      </div>
+
+      <!-- Expiry Progress Bar -->
+      <div class="bg-flash-deal-coral-container border border-flash-deal-coral rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-flash-deal-coral-container inline-flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-flash-deal-coral" aria-hidden="true">timer</span>
+            Offer expires in
+          </span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-flash-deal-coral-container tabular-nums">4:30</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-surface-card overflow-hidden border border-outline-subtle" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="Offer time remaining">
+          <div class="h-full w-3/4 bg-flash-deal-coral rounded-full"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two Giant Thumb-Friendly Bottom Buttons (50% / 50%) -->
+    <footer class="grid grid-cols-2 gap-gutter-md pt-gutter-sm">
+      <button type="button" id="reject-btn" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" class="min-h-16 py-gutter-lg px-gutter-md rounded-lg bg-crisp-red text-on-primary font-headline text-headline-md inline-flex items-center justify-center gap-gutter-sm shadow-md active:scale-95 transition-transform duration-state-change">
+        <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">close</span>
+        <span data-design-text-token="headline-md">REJECT</span>
+      </button>
+
+      <button type="button" id="accept-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-16 py-gutter-lg px-gutter-md rounded-lg bg-primary text-on-primary font-headline text-headline-md inline-flex items-center justify-center gap-gutter-sm shadow-md active:scale-95 transition-transform duration-state-change">
+        <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">check</span>
+        <span data-design-text-token="headline-md">ACCEPT</span>
+      </button>
+    </footer>
+
+  </main>
+
+
+</body></html>

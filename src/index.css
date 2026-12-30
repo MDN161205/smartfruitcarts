@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #006E2D;
+  --color-on-primary: #FFFFFF;
+  --color-fresh-leaf-green: #16A34A;
+  --color-fresh-leaf-green-dark: #006E2D;
+  --color-fresh-leaf-green-tint: #F0FDF4;
+  --color-fresh-leaf-green-container: #DCFCE7;
+  --color-on-fresh-leaf-green-container: #002109;
+  --color-mango-amber: #F59E0B;
+  --color-mango-amber-container: #FEF3C7;
+  --color-on-mango-amber-container: #472A00;
+  --color-flash-deal-coral: #EA580C;
+  --color-flash-deal-coral-container: #FFEDD5;
+  --color-on-flash-deal-coral-container: #431407;
+  --color-crisp-red: #DC2626;
+  --color-crisp-red-container: #FEE2E2;
+  --color-on-crisp-red-container: #450A0A;
+  --color-surface-ground: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-surface-card: #FFFFFF;
+  --color-surface-subtle: #F1F5F9;
+  --color-surface-variant: #F1F5F9;
+  --color-on-surface: #0F172A;
+  --color-on-surface-muted: #475569;
+  --color-on-surface-variant: #475569;
+  --color-outline: #CBD5E1;
+  --color-outline-subtle: #E2E8F0;
+
+  --font-display: "Plus Jakarta Sans", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif;
+  --font-price: "Plus Jakarta Sans", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif;
+  --font-headline: "Plus Jakarta Sans", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif;
+  --font-title: "DM Sans", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif;
+  --font-body: "DM Sans", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif;
+  --font-label: "DM Sans", "Noto Sans Telugu", "Noto Sans Devanagari", sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-surface-ground);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  input,
+  select {
+    font-family: inherit;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom range slider for vendor price drops */
+input[type="range"].price-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background: #e2e8f0;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].price-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #006E2D;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+  cursor: pointer;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].price-slider::-webkit-slider-thumb:active {
+  transform: scale(1.12);
+}
+
+input[type="range"].price-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #006E2D;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+  cursor: pointer;
+}
+
+@keyframes soft-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.2;
+  }
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-soft-pulse,
+  .animate-ping,
+  .animate-pulse {
+    animation: none !important;
+  }
+}
+
+/* Smooth horizontal scrolling for chips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

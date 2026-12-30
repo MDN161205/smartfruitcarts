@@ -1,0 +1,6 @@
+{
+  "name": "SmartCart — Hyperlocal Pushcart Fruits",
+  "description": "Find nearby fresh fruit pushcarts on a live map, send 1-tap offers, reserve with a 15-minute pickup OTP, and manage cart stock by voice.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

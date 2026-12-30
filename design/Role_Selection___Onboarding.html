@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartCart — Role Selection &amp; Onboarding</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a975aa164da8b1df===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#006E2D',
+        'on-primary': '#FFFFFF',
+        'fresh-leaf-green': '#16A34A',
+        'fresh-leaf-green-dark': '#006E2D',
+        'fresh-leaf-green-tint': '#F0FDF4',
+        'fresh-leaf-green-container': '#DCFCE7',
+        'on-fresh-leaf-green-container': '#002109',
+        'mango-amber': '#F59E0B',
+        'mango-amber-container': '#FEF3C7',
+        'on-mango-amber-container': '#472A00',
+        'flash-deal-coral': '#EA580C',
+        'flash-deal-coral-container': '#FFEDD5',
+        'on-flash-deal-coral-container': '#431407',
+        'crisp-red': '#DC2626',
+        'crisp-red-container': '#FEE2E2',
+        'on-crisp-red-container': '#450A0A',
+        'surface-ground': '#F8FAFC',
+        'surface': '#FFFFFF',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F1F5F9',
+        'surface-variant': '#F1F5F9',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#475569',
+        'on-surface-variant': '#475569',
+        'outline': '#CBD5E1',
+        'outline-subtle': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'price': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'price-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'sheet-enter': '220ms',
+        'sheet-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'sheet-enter': '0ms',
+        'sheet-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-ground text-on-surface font-body antialiased">
+  <main class="min-h-screen max-w-md mx-auto bg-surface-ground px-gutter-lg py-gutter-xl flex flex-col justify-between gap-gutter-xl">
+
+    <!-- Top Brand Header & Language Toggle -->
+    <div class="flex flex-col gap-gutter-lg">
+      <header class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <!-- Stylized Fruit Cart Pin Logo -->
+          <div class="w-11 h-11 rounded-lg bg-primary flex items-center justify-center shadow-sm shrink-0">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2C7.58 2 4 5.58 4 10C4 15.25 12 22 12 22C12 22 20 15.25 20 10C20 5.58 16.42 2 12 2Z" fill="#FFFFFF"></path>
+              <circle cx="12" cy="9.5" r="4" fill="#F59E0B"></circle>
+              <path d="M12 5.5C13.2 4.2 14.8 4.2 15.5 5C14.5 5.8 13.1 6 12 5.5Z" fill="#16A34A"></path>
+            </svg>
+          </div>
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface leading-none">SmartCart</h1>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted mt-1">Fresh fruits from nearby carts</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Language Toggle Pills -->
+      <div role="group" aria-label="Choose language" class="grid grid-cols-3 gap-gutter-sm bg-surface-card p-gutter-xs rounded-full border border-outline-subtle">
+        <button type="button" data-lang="te" class="lang-btn min-h-12 px-gutter-sm rounded-full font-label text-label-md text-on-surface-muted hover:bg-surface-subtle transition-colors duration-state-change">
+          <span data-design-text-token="label-md">తెలుగు</span>
+        </button>
+        <button type="button" data-lang="en" aria-pressed="true" class="lang-btn min-h-12 px-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-md shadow-sm transition-colors duration-state-change">
+          <span data-design-text-token="label-md">English</span>
+        </button>
+        <button type="button" data-lang="hi" class="lang-btn min-h-12 px-gutter-sm rounded-full font-label text-label-md text-on-surface-muted hover:bg-surface-subtle transition-colors duration-state-change">
+          <span data-design-text-token="label-md">हिन्दी</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Role Selection Cards -->
+    <section aria-label="Select your role" class="flex flex-col gap-gutter-md">
+      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-balance">How will you use SmartCart today?</h2>
+
+      <!-- Giant Illustrated Buyer Card -->
+      <button type="button" id="role-buyer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="role-card w-full text-left bg-surface-card border-2 border-primary rounded-lg p-gutter-lg shadow-sm flex items-center gap-gutter-md transition-colors duration-state-change">
+        <div class="relative w-24 h-24 rounded-lg bg-fresh-leaf-green-tint border border-fresh-leaf-green-container overflow-hidden shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrASOgULpLEpux5RvN_T79vhsphhyHW8czX-lM_quhSDvqihxU07_t5h__cuhQ2mpP7pWOuZXxMt74OhB7OwrxOH4pIhpjTIMNfGWmWb0AcNHpNHTqWgJwvvmC1WFRSBOVkzb3J4G4LD9qrVZuZ1kCawyYA8l28XAbaS8Hok1W9ZfB-0auyc-JHg4IBcLe5PdUUh8_iyMpmCuAxH7nhSjDOMHxf39Jdt-1a9P0bbNLoWFXLd2_LcQ6xNVoJzyaLGkSTd" alt="Buyer finding fresh fruits nearby" class="w-full h-full object-cover" data-stitch-original-src="3cebf60fa11a3c24===../../images/role_buyer_illustration.jpg">
+          <span class="absolute bottom-1 right-1 w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+          </span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase tracking-wide">For Shoppers</span>
+          <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mt-0.5 text-balance">Find Fresh Fruits Nearby (Buyer)</h3>
+          <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted mt-1">Live pushcart map, evening deals &amp; 1-tap hold</p>
+        </div>
+        <span class="material-symbols-outlined text-primary shrink-0" aria-hidden="true">check_circle</span>
+      </button>
+
+      <!-- Giant Illustrated Vendor Card -->
+      <button type="button" id="role-vendor" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="role-card w-full text-left bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg shadow-sm flex items-center gap-gutter-md hover:border-mango-amber transition-colors duration-state-change">
+        <div class="relative w-24 h-24 rounded-lg bg-mango-amber-container border border-mango-amber overflow-hidden shrink-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDDIQx2PJs4jU-TbQTjkTsCUTjDKzIh2lwdPve9nDGJeSO27arDn0mjNf4M_RP3Is8IEj26mwg8h5o4u_4yWH3QQs4Moq0unYStjwP9QVN9uLZByQr51BtKqTBNN-ykHjnqK5bTAzaRU2rqj9gxijHeaJbxGq7Py4DiqxjfU9fRv7e5CTMngvqYp47uIjImtIaiW3oQTxqyKXQxU0rl7WjrUtI5Jm1dBGdipP6RSTH1HkYAkNpUN1BXxP5Ot1SfcKJ-wg" alt="Vendor selling fresh fruits from pushcart" class="w-full h-full object-cover" data-stitch-original-src="b1cd6f36d512c575===../../images/role_vendor_illustration.jpg">
+          <span class="absolute bottom-1 right-1 w-7 h-7 rounded-full bg-mango-amber text-on-mango-amber-container flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">storefront</span>
+          </span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-flash-deal-coral-container uppercase tracking-wide">For Pushcart Owners</span>
+          <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mt-0.5 text-balance">Sell from My Cart (Vendor)</h3>
+          <p data-design-text-token="body-md" class="text-body-md text-on-surface-muted mt-1">Speak stock in your language &amp; clear fruit fast</p>
+        </div>
+        <span class="material-symbols-outlined text-outline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+      </button>
+    </section>
+
+    <!-- Simple Phone Number OTP Login -->
+    <section aria-label="Phone number login" class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <label for="phone-input" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Enter Mobile Number</label>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">Quick OTP Login</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <div class="min-h-12 px-gutter-md rounded-lg bg-surface-subtle border border-outline-subtle flex items-center justify-center shrink-0">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">+91</span>
+        </div>
+        <input id="phone-input" type="tel" inputmode="numeric" maxlength="10" placeholder="98765 43210" aria-label="10-digit mobile number" class="flex-1 min-h-12 px-gutter-md rounded-lg bg-surface-ground border border-outline text-on-surface font-title text-title-md tabular-nums placeholder:text-on-surface-muted focus:border-primary focus:ring-primary">
+      </div>
+
+      <button type="button" id="send-otp-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full min-h-12 px-gutter-xl py-gutter-md rounded-lg bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm shadow-sm hover:bg-fresh-leaf-green active:scale-95 transition-transform duration-state-change">
+        <span class="material-symbols-outlined" aria-hidden="true">sms</span>
+        <span data-design-text-token="label-lg">Get OTP &amp; Continue</span>
+      </button>
+
+      <p id="otp-feedback" class="hidden font-label text-label-sm text-primary text-center" role="status"></p>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      var langBtns = document.querySelectorAll('.lang-btn');
+      langBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          langBtns.forEach(function (b) {
+            b.className = 'lang-btn min-h-12 px-gutter-sm rounded-full font-label text-label-md text-on-surface-muted hover:bg-surface-subtle transition-colors duration-state-change';
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.className = 'lang-btn min-h-12 px-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-md shadow-sm transition-colors duration-state-change';
+          btn.setAttribute('aria-pressed', 'true');
+        });
+      });
+
+      var buyerCard = document.getElementById('role-buyer');
+      var vendorCard = document.getElementById('role-vendor');
+      function selectRole(active, inactive) {
+        active.classList.remove('border', 'border-outline-subtle');
+        active.classList.add('border-2', 'border-primary');
+        active.lastElementChild.textContent = 'check_circle';
+        active.lastElementChild.classList.remove('text-outline');
+        active.lastElementChild.classList.add('text-primary');
+
+        inactive.classList.remove('border-2', 'border-primary');
+        inactive.classList.add('border', 'border-outline-subtle');
+        inactive.lastElementChild.textContent = 'radio_button_unchecked';
+        inactive.lastElementChild.classList.remove('text-primary');
+        inactive.lastElementChild.classList.add('text-outline');
+      }
+      buyerCard.addEventListener('click', function () { selectRole(buyerCard, vendorCard); });
+      vendorCard.addEventListener('click', function () { selectRole(vendorCard, buyerCard); });
+
+      document.getElementById('send-otp-btn').addEventListener('click', function () {
+        var feedback = document.getElementById('otp-feedback');
+        feedback.textContent = '4-digit OTP sent via SMS';
+        feedback.classList.remove('hidden');
+      });
+    })();
+  </script>
+
+
+</body></html>

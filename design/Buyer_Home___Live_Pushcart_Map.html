@@ -1,0 +1,267 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartCart — Buyer Home Live Pushcart Map</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a975aa164da8b1df===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#006E2D',
+        'on-primary': '#FFFFFF',
+        'fresh-leaf-green': '#16A34A',
+        'fresh-leaf-green-dark': '#006E2D',
+        'fresh-leaf-green-tint': '#F0FDF4',
+        'fresh-leaf-green-container': '#DCFCE7',
+        'on-fresh-leaf-green-container': '#002109',
+        'mango-amber': '#F59E0B',
+        'mango-amber-container': '#FEF3C7',
+        'on-mango-amber-container': '#472A00',
+        'flash-deal-coral': '#EA580C',
+        'flash-deal-coral-container': '#FFEDD5',
+        'on-flash-deal-coral-container': '#431407',
+        'crisp-red': '#DC2626',
+        'crisp-red-container': '#FEE2E2',
+        'on-crisp-red-container': '#450A0A',
+        'surface-ground': '#F8FAFC',
+        'surface': '#FFFFFF',
+        'surface-card': '#FFFFFF',
+        'surface-subtle': '#F1F5F9',
+        'surface-variant': '#F1F5F9',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#475569',
+        'on-surface-variant': '#475569',
+        'outline': '#CBD5E1',
+        'outline-subtle': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'price': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'price-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'sheet-enter': '220ms',
+        'sheet-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'sheet-enter': '0ms',
+        'sheet-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'sheet-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'sheet-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface-ground text-on-surface font-body antialiased">
+  <main class="min-h-screen max-w-md mx-auto bg-surface-ground flex flex-col justify-between relative overflow-hidden">
+
+    <!-- Top Search Bar & Filter Chips -->
+    <header class="relative z-20 px-gutter-lg pt-gutter-lg pb-gutter-md bg-surface-card border-b border-outline-subtle flex flex-col gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="flex-1 flex items-center gap-gutter-sm min-h-12 px-gutter-md rounded-lg bg-surface-ground border border-outline-subtle">
+          <span class="material-symbols-outlined text-on-surface-muted" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search Mango, Banana, Apple..." aria-label="Search fruits nearby" class="w-full bg-transparent border-0 p-0 text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-0">
+        </div>
+        <button type="button" aria-label="Current location" class="w-12 h-12 rounded-lg bg-fresh-leaf-green-container text-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined" aria-hidden="true">my_location</span>
+        </button>
+      </div>
+
+      <!-- Horizontal Filter Chips -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+        <button type="button" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="filter-chip min-h-12 px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-md whitespace-nowrap shrink-0 shadow-sm">
+          <span data-design-text-token="label-md">All Carts</span>
+        </button>
+        <button type="button" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" aria-pressed="false" class="filter-chip min-h-12 px-gutter-lg rounded-full bg-flash-deal-coral-container text-on-flash-deal-coral-container border border-flash-deal-coral font-label text-label-md inline-flex items-center gap-gutter-xs whitespace-nowrap shrink-0">
+          <span class="material-symbols-outlined text-flash-deal-coral" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+          <span data-design-text-token="label-md">Evening Flash Deals</span>
+        </button>
+        <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="filter-chip min-h-12 px-gutter-lg rounded-full bg-surface-card border border-outline-subtle text-on-surface font-label text-label-md whitespace-nowrap shrink-0">
+          <span data-design-text-token="label-md">Under 1 km</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Interactive Hyperlocal Pushcart Map -->
+    <section aria-label="Live pushcart map" class="relative flex-1 min-h-72 bg-surface-subtle overflow-hidden">
+      <!-- Crisp Neighborhood Street Grid SVG -->
+      <svg class="w-full h-full min-h-72 block" viewBox="0 0 390 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="390" height="320" fill="#EEF2F6"></rect>
+        <!-- Park Area -->
+        <rect x="24" y="24" width="110" height="84" rx="16" fill="#DCFCE7"></rect>
+        <text x="42" y="70" fill="#006E2D" font-family="Inter, sans-serif" font-size="11" font-weight="600">Gandhi Park</text>
+        <!-- Main Roads -->
+        <path d="M0 140 L390 120" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"></path>
+        <path d="M0 240 L390 250" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"></path>
+        <path d="M165 0 L185 320" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"></path>
+        <path d="M300 0 L285 320" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"></path>
+        <!-- Road Labels -->
+        <text x="42" y="138" fill="#475569" font-family="Inter, sans-serif" font-size="10" font-weight="600">Bus Stand Road</text>
+        <text x="195" y="248" fill="#475569" font-family="Inter, sans-serif" font-size="10" font-weight="600">Market Cross</text>
+      </svg>
+
+      <!-- User Current Location Blue Pulse Dot -->
+      <div class="absolute top-36 left-44 flex items-center justify-center" aria-label="Your location">
+        <span class="w-7 h-7 rounded-full bg-fresh-leaf-green-container flex items-center justify-center">
+          <span class="w-3.5 h-3.5 rounded-full bg-primary border-2 border-on-primary shadow-sm"></span>
+        </span>
+      </div>
+
+      <!-- Pin 1: Active Green Cart Pin (Raju Fresh Fruits) -->
+      <button type="button" class="map-pin absolute top-14 left-36 flex flex-col items-center gap-1 focus-visible:ring-2 focus-visible:ring-primary rounded-lg" aria-label="Raju Fresh Fruits, Banana 40 rupees per kg">
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-card border-2 border-primary shadow-md font-price text-label-md text-on-surface tabular-nums">
+          ₹40/kg
+        </span>
+        <span class="w-11 h-11 rounded-full bg-primary text-on-primary shadow-lg flex items-center justify-center border-2 border-on-primary">
+          <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">storefront</span>
+        </span>
+      </button>
+
+      <!-- Pin 2: Flash Deal Coral/Amber Pin (Lakshmi Fruit Cart) -->
+      <button type="button" class="map-pin absolute top-28 right-8 flex flex-col items-center gap-1 focus-visible:ring-2 focus-visible:ring-primary rounded-lg" aria-label="Lakshmi Fruit Cart Flash Deal, Mango 55 rupees per kg">
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-flash-deal-coral-container text-on-flash-deal-coral-container border-2 border-flash-deal-coral shadow-md font-price text-label-md tabular-nums inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-label-md text-on-flash-deal-coral-container" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+          ₹55/kg
+        </span>
+        <span class="w-11 h-11 rounded-full bg-mango-amber text-on-mango-amber-container shadow-lg flex items-center justify-center border-2 border-on-primary">
+          <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">storefront</span>
+        </span>
+      </button>
+
+      <!-- Pin 3: Green Cart Pin (Suresh Citrus Cart) -->
+      <button type="button" class="map-pin absolute bottom-8 left-10 flex flex-col items-center gap-1 focus-visible:ring-2 focus-visible:ring-primary rounded-lg" aria-label="Suresh Citrus Cart, Orange 50 rupees per kg">
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-card border border-outline-subtle shadow-md font-price text-label-md text-on-surface tabular-nums">
+          ₹50/kg
+        </span>
+        <span class="w-10 h-10 rounded-full bg-fresh-leaf-green text-on-primary shadow-md flex items-center justify-center border-2 border-on-primary">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">storefront</span>
+        </span>
+      </button>
+    </section>
+
+    <!-- Draggable Bottom Sheet of Nearby Carts -->
+    <section aria-label="Nearby pushcarts" class="relative z-20 bg-surface-card rounded-t-xl border-t border-outline-subtle shadow-xl px-gutter-lg pt-gutter-sm pb-gutter-xl flex flex-col gap-gutter-md">
+      <!-- Drag Handle -->
+      <div class="w-10 h-1.5 rounded-full bg-outline mx-auto my-gutter-xs" aria-hidden="true"></div>
+
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">3 Pushcarts Nearby</h2>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Live Stock</span>
+      </div>
+
+      <!-- Cart Card 1: Raju Fresh Fruits -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-ground border border-outline-subtle rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Raju Fresh Fruits - Bus Stand</h3>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums mt-0.5">0.4 km away • 5 min walk</p>
+          </div>
+          <span data-component-id="badge-status-success" data-component-type="badge" data-component-variant="success" role="status" class="px-gutter-sm py-gutter-xs rounded-full bg-fresh-leaf-green-container text-on-fresh-leaf-green-container font-label text-label-sm inline-flex items-center gap-gutter-xs shrink-0">
+            <span class="w-2 h-2 rounded-full bg-fresh-leaf-green" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">Open Now</span>
+          </span>
+        </header>
+
+        <div class="flex items-center gap-gutter-sm overflow-x-auto">
+          <span data-design-text-token="label-md" class="px-gutter-md py-gutter-xs rounded-full bg-surface-card border border-outline-subtle font-label text-label-md text-on-surface tabular-nums whitespace-nowrap">Banana 8kg • ₹40/kg</span>
+          <span data-design-text-token="label-md" class="px-gutter-md py-gutter-xs rounded-full bg-surface-card border border-outline-subtle font-label text-label-md text-on-surface tabular-nums whitespace-nowrap">Mango 5kg • ₹60/kg</span>
+        </div>
+
+        <footer>
+          <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full min-h-12 px-gutter-xl rounded-lg bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm shadow-sm hover:bg-fresh-leaf-green active:scale-95 transition-transform duration-state-change">
+            <span data-design-text-token="label-lg">View Cart</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- Cart Card 2: Lakshmi Fruit Cart (Flash Deal) -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-ground border border-flash-deal-coral rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Lakshmi Fruit Cart - Market Cross</h3>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums mt-0.5">0.7 km away • 8 min walk</p>
+          </div>
+          <span data-component-id="badge-status-warning" data-component-type="badge" data-component-variant="warning" role="status" class="px-gutter-sm py-gutter-xs rounded-full bg-flash-deal-coral-container text-on-flash-deal-coral-container font-label text-label-sm inline-flex items-center gap-gutter-xs shrink-0">
+            <span class="material-symbols-outlined text-flash-deal-coral text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+            <span data-design-text-token="label-sm">Flash Deal</span>
+          </span>
+        </header>
+
+        <div class="flex items-center gap-gutter-sm overflow-x-auto">
+          <span data-design-text-token="label-md" class="px-gutter-md py-gutter-xs rounded-full bg-mango-amber-container text-on-mango-amber-container font-label text-label-md tabular-nums whitespace-nowrap">Mango 6kg • ₹55/kg</span>
+          <span data-design-text-token="label-md" class="px-gutter-md py-gutter-xs rounded-full bg-surface-card border border-outline-subtle font-label text-label-md text-on-surface tabular-nums whitespace-nowrap">Grapes 4kg • ₹70/kg</span>
+        </div>
+
+        <footer>
+          <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full min-h-12 px-gutter-xl rounded-lg bg-surface-card border border-outline text-on-surface font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-surface-subtle active:scale-95 transition-transform duration-state-change">
+            <span data-design-text-token="label-lg">View Cart</span>
+          </button>
+        </footer>
+      </article>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      var chips = document.querySelectorAll('.filter-chip');
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          chips.forEach(function (c) {
+            c.setAttribute('aria-pressed', 'false');
+          });
+          chip.setAttribute('aria-pressed', 'true');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
