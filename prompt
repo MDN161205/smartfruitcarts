@@ -1,0 +1,47 @@
+### MASTER EXECUTION DIRECTIVE: Zero-Failure Production Build for SmartCart
+
+You have been provided with the 6-week build roadmap for **SmartCart** (a hyperlocal PWA connecting roadside pushcart fruit vendors with nearby buyers). Your job is to architect, generate, and integrate the complete full-stack codebase with **zero runtime failures, clean error handling, and production-grade reliability**.
+
+Follow these strict engineering rules across every file you write:
+
+#### 1. Architecture & Code Integrity Rules
+- **No placeholders or `// TODO` stubs:** Every function, API route, SQL query, and UI handler must be fully implemented and runnable.
+- **Strict TypeScript / Schema Validation:** Use TypeScript on the frontend (Next.js App Router) and validate every backend API request body using `zod` (or strict manual validation) before touching the database.
+- **Single Source of Truth for Env Vars:** Generate a complete `.env.example` for both frontend and backend listing every required key (`NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `DATABASE_URL`, `GEMINI_API_KEY`, `PORT`, `CORS_ORIGIN`). Never hardcode secrets.
+- **Graceful Error Boundaries:** Every API call must be wrapped in `try/catch` returning clean HTTP status codes (`400`, `401`, `404`, `409`, `500`) with `{ error: string }` JSON. Every frontend fetch must handle loading states, empty states, and network failures with user-friendly toast messages.
+
+#### 2. PostGIS & Database Safety Guardrails (CRITICAL)
+- **Coordinate Order Rule:** In every PostGIS query, `ST_MakePoint(longitude, latitude)` MUST always pass **longitude first, then latitude**. Never swap them.
+- **Prevent Double-Booking:** Inside `/reservations`, wrap stock deduction and reservation creation in an atomic SQL transaction using `SELECT ... FOR UPDATE` row-level locking on the `listings` row. If `quantity_kg < requested_kg`, immediately roll back and return HTTP `409 Conflict`.
+- **Floor Price Protection:** Enforce `price_per_kg >= floor_price_kg` both in the backend validation AND as a PostgreSQL `CHECK` constraint so neither a user nor the 7:30 PM auto-clearance cron job can ever drop a price below the vendor's cost.
+- **Clean Seed Data:** Provide a runnable `seed.sql` script with 12 realistic pushcarts around a single city radius (within 2 km of a central coordinate) so the live map works immediately on first load.
+
+#### 3. Voice / AI Parsing Resilience
+- **Strict Structured Output:** The Gemini Flash `/ai/parse-voice` endpoint MUST return valid JSON strictly matching `{ fruit_name: string, quantity_kg: number, price_per_kg: number }`.
+- **Regional & Tanglish Handling:** Explicitly prompt Gemini Flash to map Telugu, Hindi, and mixed "Tanglish" terms (e.g., *"arati pandlu"* -> `"Banana"`, *"mamidi pandlu"* -> `"Mango"`, *"kilo"* -> `quantity_kg`, *"rupees/rupailu"* -> `price_per_kg`).
+- **Human-in-the-Loop Fallback:** If audio transcription is noisy, incomplete, or fails JSON parsing, never crash. Return a partial object with clear flags so the vendor's giant-icon preview card lets them fix it in 1–2 taps.
+
+#### 4. Frontend PWA & Demo-Readiness Rules
+- **Mobile-First High Contrast:** All buttons (especially Vendor Mic, `ACCEPT`, and `REJECT`) must be minimum `48px` tall, thumb-friendly, and readable in bright sunlight.
+- **Zero-Refresh Real-Time UX:** Use Supabase Realtime listeners on `bargain_offers` and `listings` so a buyer's offer triggers the vendor's full-screen Accept/Reject modal instantaneously without page refresh.
+- **Leaflet SSR Safety:** Always load `Leaflet.js` map components dynamically with `{ ssr: false }` in Next.js App Router to prevent `window is not defined` build crashes.
+- **Viva Demo Switch (Essential):** Include a clean admin/vendor **"Simulate 7:30 PM Flash Drop"** button on the dashboard that manually runs the exact same price-drop logic as the cron job, allowing live daytime demonstrations.
+
+#### 5. Execution Workflow & Verification
+Build the application step by step in this exact order, confirming no missing imports or syntax errors at each step:
+1. Database schema (`schema.sql` with PostGIS + constraints + indexes) + `seed.sql`.
+2. Backend Express server (core middleware, `/carts`, `/listings`, `/offers`, `/reservations`, `/ai/parse-voice`, and `node-cron` 7:30 PM job).
+3. Next.js PWA frontend (Role selection, Buyer live map + 1-tap bargain sheet + 15-min OTP screen, Vendor voice dashboard + Accept/Reject modal).
+4. Final `README.md` with exact terminal commands to install, migrate, seed, and run both servers locally.
+
+Start by generating the complete project folder structure and Step 1 (`schema.sql` and `seed.sql`).
+
+1.Zero-Typing Listing (MVP)	Build vendor giant-icon dashboard (+ / - kg buttons, price slider) + big Mic Button with live preview card.	Create /listings CRUD APIs and wire /ai/parse-voice endpoint between frontend and Gemini Flash.	Add check constraints for price_per_kg >= floor_price_kg and indexes on cart_id and is_flash_deal.	Connect voice transcript → Gemini Flash JSON → auto-fill preview card with fallback error handling for noisy audio.
+
+
+2.Build buyer preset counter-offer buttons (e.g., −10% / −15%) and vendor full-screen Accept / Reject alert modal.	Implement /offers (create, accept, reject) endpoints; validate offer expiry (5-min window).	Enable Supabase Realtime on bargain_offers and listings tables so updates push instantly without refreshing.	(Optional polish) Add audio cue / Text-to-Speech readout so vendors hear incoming offers without reading the screen.
+
+3.Auto-Clearance & OTP Lock	Build 15-min countdown timer badge for reserved batches, 4-digit Pickup OTP screen, and "Evening Flash Deal" banner.	Implement /reservations lock/verify endpoints and a scheduled cron job (node-cron or pg_cron) for 7:30 PM price drops.	Write SQL transaction / row-level lock logic to prevent double-booking when two buyers tap the same batch simultaneously.	Fine-tune voice parser for mixed Telugu-English ("Tanglish") phrases like "arati pandlu 5 kilo, 40 rupees".
+
+Testing, Hosting & Viva Prep	Optimize mobile touch targets, test offline/slow-3G PWA install on an actual Android phone, record a 2-min demo video.	Deploy backend to Render/Railway, secure CORS & .env keys, run Postman API tests on all core flows.	Verify spatial query speed, clear test clutter, prepare clean seed script for live faculty demo.	Test 10 noisy street-level audio samples and document accuracy metrics in your final-year project report.
+

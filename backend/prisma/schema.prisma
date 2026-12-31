@@ -1,0 +1,165 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [postgis]
+}
+
+enum UserRole {
+  BUYER
+  VENDOR
+}
+
+enum LanguageCode {
+  en
+  te
+  hi
+}
+
+enum FruitKey {
+  banana
+  mango
+  apple
+  orange
+  pomegranate
+  grapes
+}
+
+enum BargainStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  EXPIRED
+}
+
+enum ReservationStatus {
+  ACTIVE
+  CANCELLED
+  EXPIRED
+  COMPLETED
+}
+
+model User {
+  id           String       @id @default(uuid()) @db.Uuid
+  phone        String       @unique @db.VarChar(20)
+  role         UserRole     @default(BUYER)
+  displayName  String?      @map("display_name") @db.VarChar(120)
+  language     LanguageCode @default(en)
+  isVerified   Boolean      @default(false) @map("is_verified")
+  lastLoginAt  DateTime?    @map("last_login_at") @db.Timestamptz(6)
+  createdAt    DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime     @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  carts        Cart[]
+  offers       BargainOffer[]
+  reservations Reservation[]
+
+  @@index([role], name: "idx_users_role")
+  @@map("users")
+}
+
+model Cart {
+  id               String                                @id @default(uuid()) @db.Uuid
+  vendorId         String                                @map("vendor_id") @db.Uuid
+  name             String                                @db.VarChar(140)
+  locationLabel    String                                @map("location_label") @db.VarChar(160)
+  latitude         Float
+  longitude        Float
+  location         Unsupported("geography(Point, 4326)")
+  isOpen           Boolean                               @default(true) @map("is_open")
+  isFlashDeal      Boolean                               @default(false) @map("is_flash_deal")
+  flashExpiresAt   DateTime?                             @map("flash_expires_at") @db.Timestamptz(6)
+  createdAt        DateTime                              @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime                              @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  vendor           User                                  @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  listings         Listing[]
+  bargainOffers    BargainOffer[]
+  reservations     Reservation[]
+
+  @@index([vendorId], name: "idx_carts_vendor_id")
+  @@index([isOpen, isFlashDeal], name: "idx_carts_status")
+  @@index([location], name: "idx_carts_location_gist", type: Gist)
+  @@map("carts")
+}
+
+model Listing {
+  id                String         @id @default(uuid()) @db.Uuid
+  cartId            String         @map("cart_id") @db.Uuid
+  fruitKey          FruitKey       @map("fruit_key")
+  name              String         @db.VarChar(120)
+  pricePerKg        Int            @map("price_per_kg")
+  originalPricePerKg Int?          @map("original_price_per_kg")
+  floorPricePerKg   Int            @map("floor_price_per_kg")
+  maxPricePerKg     Int            @map("max_price_per_kg")
+  stockKg           Decimal        @map("stock_kg") @db.Decimal(8, 2)
+  imageUrl          String?        @map("image_url") @db.VarChar(500)
+  isAvailable       Boolean        @default(true) @map("is_available")
+  createdAt         DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  cart              Cart           @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  bargainOffers     BargainOffer[]
+  reservations      Reservation[]
+
+  @@unique([cartId, fruitKey], name: "uq_listings_cart_fruit")
+  @@index([cartId, isAvailable], name: "idx_listings_cart_available")
+  @@index([fruitKey], name: "idx_listings_fruit_key")
+  @@map("listings")
+}
+
+model BargainOffer {
+  id                String        @id @default(uuid()) @db.Uuid
+  cartId            String        @map("cart_id") @db.Uuid
+  listingId         String        @map("listing_id") @db.Uuid
+  buyerId           String        @map("buyer_id") @db.Uuid
+  qtyKg             Decimal       @map("qty_kg") @db.Decimal(8, 2)
+  listedPricePerKg  Int           @map("listed_price_per_kg")
+  offeredPricePerKg Int           @map("offered_price_per_kg")
+  status            BargainStatus @default(PENDING)
+  expiresAt         DateTime      @map("expires_at") @db.Timestamptz(6)
+  respondedAt       DateTime?     @map("responded_at") @db.Timestamptz(6)
+  createdAt         DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  cart              Cart          @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  listing           Listing       @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  buyer             User          @relation(fields: [buyerId], references: [id], onDelete: Cascade)
+  reservation       Reservation?
+
+  @@index([cartId, status, expiresAt], name: "idx_bargain_offers_cart_status")
+  @@index([buyerId, createdAt], name: "idx_bargain_offers_buyer_created")
+  @@map("bargain_offers")
+}
+
+model Reservation {
+  id               String            @id @default(uuid()) @db.Uuid
+  cartId           String            @map("cart_id") @db.Uuid
+  listingId        String            @map("listing_id") @db.Uuid
+  buyerId          String            @map("buyer_id") @db.Uuid
+  bargainOfferId   String?           @unique @map("bargain_offer_id") @db.Uuid
+  qtyKg            Decimal           @map("qty_kg") @db.Decimal(8, 2)
+  agreedPricePerKg Int               @map("agreed_price_per_kg")
+  totalAmount      Int               @map("total_amount")
+  pickupOtp        String            @map("pickup_otp") @db.Char(4)
+  status           ReservationStatus @default(ACTIVE)
+  expiresAt        DateTime          @map("expires_at") @db.Timestamptz(6)
+  completedAt      DateTime?         @map("completed_at") @db.Timestamptz(6)
+  cancelledAt      DateTime?         @map("cancelled_at") @db.Timestamptz(6)
+  createdAt        DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  cart             Cart              @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  listing          Listing           @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  buyer            User              @relation(fields: [buyerId], references: [id], onDelete: Cascade)
+  bargainOffer     BargainOffer?     @relation(fields: [bargainOfferId], references: [id], onDelete: SetNull)
+
+  @@index([cartId, status, expiresAt], name: "idx_reservations_cart_status")
+  @@index([buyerId, status], name: "idx_reservations_buyer_status")
+  @@index([pickupOtp, status], name: "idx_reservations_otp_status")
+  @@map("reservations")
+}

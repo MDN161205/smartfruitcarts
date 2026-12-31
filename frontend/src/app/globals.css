@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --color-primary: #006E2D;
+  --color-on-primary: #FFFFFF;
+  --color-fresh-leaf-green: #16A34A;
+  --color-fresh-leaf-green-dark: #006E2D;
+  --color-fresh-leaf-green-tint: #F0FDF4;
+  --color-fresh-leaf-green-container: #DCFCE7;
+  --color-on-fresh-leaf-green-container: #002109;
+  --color-mango-amber: #F59E0B;
+  --color-mango-amber-container: #FEF3C7;
+  --color-on-mango-amber-container: #472A00;
+  --color-flash-deal-coral: #EA580C;
+  --color-flash-deal-coral-container: #FFEDD5;
+  --color-on-flash-deal-coral-container: #431407;
+  --color-crisp-red: #DC2626;
+  --color-crisp-red-container: #FEE2E2;
+  --color-on-crisp-red-container: #450A0A;
+  --color-surface-ground: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-surface-card: #FFFFFF;
+  --color-surface-subtle: #F1F5F9;
+  --color-surface-variant: #F1F5F9;
+  --color-on-surface: #0F172A;
+  --color-on-surface-muted: #475569;
+  --color-on-surface-variant: #475569;
+  --color-outline: #CBD5E1;
+  --color-outline-subtle: #E2E8F0;
+
+  --font-display: "Plus Jakarta Sans", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-price: "Plus Jakarta Sans", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-headline: "Plus Jakarta Sans", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-title: "DM Sans", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-body: "DM Sans", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-label: "DM Sans", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-surface-ground);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  input,
+  select {
+    font-family: inherit;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom SmartCart Leaflet marker & popup styles */
+.smartcart-leaflet-map {
+  z-index: 1;
+}
+
+.smartcart-pin-wrapper {
+  background: transparent;
+  border: none;
+}
+
+.smartcart-pin-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transform: translate(-50%, -90%);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.smartcart-pin-stack--selected {
+  transform: translate(-50%, -98%) scale(1.1);
+}
+
+.smartcart-price-pill {
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 1.5px solid #006E2D;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.16);
+  font-family: var(--font-price);
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  line-height: 1.25;
+}
+
+.smartcart-price-pill--flash {
+  background: #FFF7ED;
+  color: #9A3412;
+  border-color: #EA580C;
+}
+
+.smartcart-pin-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background: #006E2D;
+  color: #FFFFFF;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 4px 12px rgba(0, 110, 45, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+
+.smartcart-pin-dot--flash {
+  background: #EA580C;
+  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.38);
+}
+
+.smartcart-pin-stack--selected .smartcart-pin-dot {
+  box-shadow: 0 0 0 5px rgba(0, 110, 45, 0.24), 0 6px 16px rgba(15, 23, 42, 0.3);
+}
+
+/* Vendor price-drop range slider matching Screen 5 reference */
+input[type="range"].price-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: #E2E8F0;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].price-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #006E2D;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
+  cursor: pointer;
+}
+
+input[type="range"].price-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #006E2D;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
+  cursor: pointer;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.smartcart-user-dot {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #2563EB;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
+}
+
+.smartcart-user-dot::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 9999px;
+  border: 2px solid rgba(37, 99, 235, 0.45);
+  animation: smartcart-pulse 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes smartcart-pulse {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 16px !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18) !important;
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px !important;
+  font-family: var(--font-body) !important;
+}

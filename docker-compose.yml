@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: smartcart-postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: smartcart
+      POSTGRES_PASSWORD: smartcart_dev_password
+      POSTGRES_DB: smartcart
+    ports:
+      - "5432:5432"
+    volumes:
+      - smartcart_pgdata:/var/lib/postgresql/data
+      - ./backend/prisma/migrations/20261230000000_init_postgis_schema/migration.sql:/docker-entrypoint-initdb.d/01_init_postgis_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartcart -d smartcart"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  smartcart_pgdata:
